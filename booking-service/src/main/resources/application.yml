@@ -1,0 +1,25 @@
+server:
+  port: 8081   # Booking chạy port riêng, tránh trùng với các service khác
+
+spring:
+  application:
+    name: booking-service   # tên service, giúp dễ log/trace trong hệ thống
+
+  kafka:
+    bootstrap-servers: localhost:9092  # địa chỉ Kafka broker (chạy local hoặc trong docker)
+
+    producer:    # Booking cần gửi sự kiện BookingCreated → phải cấu hình Producer
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    consumer:    # Booking cũng cần consume kết quả thanh toán (PaymentResult) → cần Consumer
+      group-id: booking-group   # mỗi service có group riêng để quản lý offset
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topics:
+      booking: booking.service   # nơi publish event BookingCreated
+      payment: payment.service   # nơi consume event PaymentResult

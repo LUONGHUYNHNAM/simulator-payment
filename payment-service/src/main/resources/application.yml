@@ -1,0 +1,26 @@
+server:
+  port: 8084  # Service này chạy cổng riêng
+
+spring:
+  application:
+    name: payment-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+    producer:    # Payment cần gửi PaymentResult → phải config Producer
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    consumer:    # Payment cần consume BookingCreated để xử lý thanh toán
+      group-id: payment-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+app:
+  kafka:
+    topics:
+      booking: booking.service       # consume BookingCreated
+      payment: payment.service       # publish PaymentResult
+      notification: notification.service # optional: có thể gửi thông báo sang Notification

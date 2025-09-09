@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="" name="banking@localhost Mapping [2]">
+      <data-sources db="7ee8dff1-9c6a-4afa-bce8-59f2a54a4e78" />
+    </mapping>
+    <mapping uuid="2517d0fd-3cad-4163-8f6d-4e0a4a0bb826" name="banking@localhost Mapping">
+      <data-sources db="7ee8dff1-9c6a-4afa-bce8-59f2a54a4e78" />
+    </mapping>
+  </component>
+</project>
